@@ -109,8 +109,12 @@ public sealed class Error
         if (details is not null)
         {
             ValidateDetails(details);
-            immutableDetails = new ReadOnlyDictionary<string, object?>(
-                new Dictionary<string, object?>(details));
+            var copiedDetails = new Dictionary<string, object?>();
+            foreach (var kvp in details)
+            {
+                copiedDetails[kvp.Key] = DeepCopyDetailValue(kvp.Value);
+            }
+            immutableDetails = new ReadOnlyDictionary<string, object?>(copiedDetails);
         }
 
         IReadOnlyList<ValidationError>? immutableValidationErrors = null;
@@ -166,5 +170,39 @@ public sealed class Error
             $"Detail value for key '{key}' has unsupported type '{type.Name}'. " +
             "Supported types: null, string, bool, numeric primitives, and collections of supported types.",
             nameof(value));
+    }
+
+    private static object? DeepCopyDetailValue(object? value)
+    {
+        if (value is null)
+        {
+            return null;
+        }
+
+        // Primitives and strings are immutable
+        if (value is string ||
+            value is bool ||
+            value is byte || value is sbyte ||
+            value is short || value is ushort ||
+            value is int || value is uint ||
+            value is long || value is ulong ||
+            value is float || value is double ||
+            value is decimal)
+        {
+            return value;
+        }
+
+        // Deep copy collections
+        if (value is System.Collections.IEnumerable enumerable)
+        {
+            var list = new List<object?>();
+            foreach (var item in enumerable)
+            {
+                list.Add(DeepCopyDetailValue(item));
+            }
+            return list;
+        }
+
+        return value;
     }
 }

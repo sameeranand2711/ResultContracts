@@ -73,11 +73,15 @@ public sealed class ProblemDetailsFactory
 
     private ValidationProblemDetails CreateValidationProblemDetails(Error error, int statusCode, HttpContext httpContext)
     {
+        var isServerError = statusCode >= 500;
+
         var validationProblemDetails = new ValidationProblemDetails
         {
             Status = statusCode,
             Title = "One or more validation errors occurred.",
-            Detail = error.Message,
+            Detail = isServerError && _options.UseSafeServerErrorMessages
+                ? "An error occurred while processing your request."
+                : error.Message,
             Instance = httpContext.Request.Path
         };
 
@@ -92,7 +96,11 @@ public sealed class ProblemDetailsFactory
                     errorsByField[validationError.Field] = new List<string>();
                 }
 
-                errorsByField[validationError.Field].Add(validationError.Message);
+                var message = isServerError && _options.UseSafeServerErrorMessages
+                    ? "Validation failed."
+                    : validationError.Message;
+
+                errorsByField[validationError.Field].Add(message);
             }
 
             foreach (var kvp in errorsByField)

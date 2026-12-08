@@ -166,7 +166,9 @@ public static class ResultMappingExtensions
             {
                 Status = statusCode,
                 Title = "One or more validation errors occurred.",
-                Detail = error.Message
+                Detail = isServerError && options.UseSafeServerErrorMessages
+                    ? "An error occurred while processing your request."
+                    : error.Message
             };
 
             var errorsByField = new Dictionary<string, List<string>>();
@@ -178,7 +180,11 @@ public static class ResultMappingExtensions
                     errorsByField[validationError.Field] = new List<string>();
                 }
 
-                errorsByField[validationError.Field].Add(validationError.Message);
+                var message = isServerError && options.UseSafeServerErrorMessages
+                    ? "Validation failed."
+                    : validationError.Message;
+
+                errorsByField[validationError.Field].Add(message);
             }
 
             foreach (var kvp in errorsByField)

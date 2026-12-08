@@ -192,6 +192,7 @@ public static class ResultCombinators
         }
 
         var allValidationErrors = new List<ValidationError>();
+        var hasAnyFailures = false;
 
         for (int i = 0; i < resultsList.Count; i++)
         {
@@ -202,6 +203,7 @@ public static class ResultCombinators
 
             if (resultsList[i].IsFailure)
             {
+                hasAnyFailures = true;
                 var error = resultsList[i].Error;
 
                 if (error.Category != ErrorCategories.Validation)
@@ -209,18 +211,19 @@ public static class ResultCombinators
                     return Result.Failure(error);
                 }
 
-                if (error.ValidationErrors is not null)
+                if (error.ValidationErrors is not null && error.ValidationErrors.Count > 0)
                 {
                     allValidationErrors.AddRange(error.ValidationErrors);
                 }
                 else
                 {
+                    // Handle validation errors without field-level errors
                     allValidationErrors.Add(new ValidationError("_general", error.Code, error.Message));
                 }
             }
         }
 
-        if (allValidationErrors.Count == 0)
+        if (!hasAnyFailures)
         {
             return Result.Success();
         }
