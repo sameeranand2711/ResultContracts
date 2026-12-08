@@ -5,7 +5,6 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <PackageId>ResultContracts.Json</PackageId>
-    <Version>1.0.0-rc.1</Version>
     <Description>System.Text.Json serialization support for ResultContracts.</Description>
     <PackageTags>result;error;json;serialization</PackageTags>
   </PropertyGroup>
