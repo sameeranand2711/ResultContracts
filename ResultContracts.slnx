@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ResultContracts.AspNetCore/ResultContracts.AspNetCore.csproj" />
+    <Project Path="src/ResultContracts.Json/ResultContracts.Json.csproj" />
+    <Project Path="src/ResultContracts/ResultContracts.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ResultContracts.AspNetCore.Tests/ResultContracts.AspNetCore.Tests.csproj" />
+    <Project Path="tests/ResultContracts.Json.Tests/ResultContracts.Json.Tests.csproj" />
+    <Project Path="tests/ResultContracts.Tests/ResultContracts.Tests.csproj" />
+  </Folder>
+</Solution>

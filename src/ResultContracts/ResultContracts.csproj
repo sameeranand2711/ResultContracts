@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PackageId>ResultContracts</PackageId>
+    <Version>1.0.0-rc.1</Version>
+    <Description>Standardized, immutable representations of successful and unsuccessful application operations, enabling independently developed libraries and applications to communicate expected failures without relying entirely on exception-based control flow.</Description>
+    <PackageTags>result;error;validation;functional;railway</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>
