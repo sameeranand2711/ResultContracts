@@ -6,6 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <Deterministic>true</Deterministic>
+    <Version>1.0.0-rc.1</Version>
     <Authors>Sameer</Authors>
     <Copyright>Copyright © $(Authors)</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
